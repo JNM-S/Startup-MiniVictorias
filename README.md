@@ -1,53 +1,33 @@
-# Startup en 3 horas · Plantilla
+# Quick Capture · Bitácora de Micro-Victorias e Ideas al Vuelo
 
-Plantilla del taller **«Cero servidores, cero excusas»** del curso Estud-IA · Arquitectura en la nube, nivel intermedio.
-
-Una app completa en tres plataformas administradas: la página en **Vercel**, la API en **Render** y la base de datos en **Supabase**, con pruebas y despliegue automático en **GitHub Actions**.
+Anota en segundos, desde el celular, lo que lograste, lo que se te ocurrió o el recurso que no quieres perder.
 
 ```
 Navegador ──HTTPS──▶ Vercel (web/) ──JSON──▶ Render (api/) ──SQL──▶ Supabase (db/)
-                         ▲                        ▲
-                     cada push          solo si pasan las pruebas
-                         └──────── GitHub ────────┘
+                                                ▲
+                       GitHub Actions: solo despliega si pasan las pruebas
 ```
-
-## Cuatro ideas en una sola plantilla
-
-La variable de entorno `VARIANTE` (en Render) decide qué app eres:
-
-| `VARIANTE` | App | Tabla | Archivo SQL |
-|---|---|---|---|
-| `agendaya` | Reservas para un negocio local | `reservas` | `db/agendaya.sql` |
-| `antojo` | Pedidos de un emprendimiento de comida | `pedidos` | `db/antojo.sql` |
-| `parcero` | Tutorías entre estudiantes | `tutorias` | `db/parcero.sql` |
-| `huellitas` | Mascotas en adopción | `mascotas` | `db/huellitas.sql` |
-
-El frontend no sabe cuál eres: le pregunta a la API en `/api/meta` y arma el formulario con esa respuesta.
-
-## Carpetas
 
 | Carpeta | Qué es | Dónde se despliega | Configuración |
 |---|---|---|---|
-| `db/` | Un SQL por variante: tabla, regla del negocio, RLS y datos de ejemplo | Supabase → SQL Editor | — |
-| `api/` | Node.js + Express. Rutas `/salud`, `/api/meta`, `/api/registros` | Render · Root Directory `api` | `VARIANTE`, `DATABASE_URL`, `CORS_ORIGIN` |
-| `web/` | HTML, CSS y JavaScript sin frameworks | Vercel · Root Directory `web` | `API_URL` |
-| `mision-4/` | Workflow de GitHub Actions con 5 espacios por completar | `.github/workflows/ci.yml` | Secreto `RENDER_DEPLOY_HOOK` |
+| `db/init.sql` | Tabla `registros`, RLS y 3 capturas de ejemplo | Supabase → SQL Editor → Run | — |
+| `api/` | Node.js + Express: `/salud`, `GET/POST /api/registros` | Render · Root Directory `api` · Start `npm start` | `DATABASE_URL` (Session pooler), `CORS_ORIGIN`, `VARIANTE` (opcional) |
+| `web/` | HTML, CSS y JavaScript sin frameworks | Vercel · Root Directory `web` | `API_URL` (URL de Render) |
+| `.github/workflows/ci-cd.yml` | Pruebas → Deploy Hook de Render | GitHub Actions | Secreto `RENDER_DEPLOY_HOOK` |
 
-## Probar en tu computador (opcional)
+En Render, desactiva **Auto-Deploy** para que solo despliegue el workflow (después de las pruebas).
 
-En el taller no hace falta: todo se hace desde el navegador.
+## En tu computador
 
 ```bash
 cd api
 npm ci
-npm test                                   # 20 pruebas, sin base de datos
-VARIANTE=antojo DATABASE_URL="postgresql://…" npm start
+npm test                                       # pruebas de validación, sin base de datos
+DATABASE_URL="postgresql://…" npm start        # o ponla en api/.env
 ```
 
 ```bash
 cd web
-API_URL=http://localhost:3000 npm run build   # genera dist/
+API_URL=http://localhost:3000 npm run build    # genera dist/ con config.js
 npx serve dist
 ```
-
-La guía paso a paso del taller la entrega el profesor.

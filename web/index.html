@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1020">
+  <title>Quick Capture · Micro-Victorias</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="encabezado">
+      <h1>Quick Capture</h1>
+      <p class="eslogan">Bitácora de micro-victorias e ideas al vuelo</p>
+      <ul class="luces" aria-label="Estado del sistema">
+        <li class="luz" id="luz-web" data-estado="espera"><span class="punto" aria-hidden="true"></span>Web</li>
+        <li class="luz" id="luz-api" data-estado="espera"><span class="punto" aria-hidden="true"></span>API</li>
+        <li class="luz" id="luz-db" data-estado="espera"><span class="punto" aria-hidden="true"></span>Base de Datos</li>
+      </ul>
+    </header>
+
+    <section class="tarjeta">
+      <h2>Nueva captura</h2>
+      <form id="formulario" novalidate>
+        <label for="titulo">¿Qué lograste o pensaste?</label>
+        <input id="titulo" name="titulo" type="text" maxlength="140" required autocomplete="off"
+               placeholder="Ej: Arreglé el bug del login">
+        <span class="contador" id="contador">0/140</span>
+
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+          <option value="Código">💻 Código</option>
+          <option value="Idea">💡 Idea</option>
+          <option value="Recurso">📚 Recurso</option>
+        </select>
+
+        <fieldset class="prioridades">
+          <legend>Prioridad</legend>
+          <input type="radio" id="p1" name="prioridad" value="1">
+          <label for="p1">1 · Baja</label>
+          <input type="radio" id="p2" name="prioridad" value="2" checked>
+          <label for="p2">2 · Media</label>
+          <input type="radio" id="p3" name="prioridad" value="3">
+          <label for="p3">3 · Alta</label>
+        </fieldset>
+
+        <button type="submit" id="boton" class="boton">Capturar</button>
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Capturas <span id="total" class="total"></span></h2>
+      <ul id="lista" class="lista" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <!-- config.js lo genera build.js en Vercel con la variable API_URL -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

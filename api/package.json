@@ -1,19 +1,23 @@
 {
-  "name": "startup-3h-api",
+  "name": "quick-capture-api",
   "version": "1.0.0",
-  "description": "API del taller Startup en 3 horas (Estud-IA): corre en Render y guarda los datos en Supabase",
-  "main": "src/server.js",
+  "description": "API de Quick Capture: bitácora de micro-victorias e ideas al vuelo",
+  "main": "src/index.js",
   "scripts": {
-    "start": "node src/server.js",
-    "test": "node --test"
+    "start": "node src/index.js",
+    "test": "jest"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
     "cors": "2.8.6",
+    "dotenv": "18.0.10",
     "express": "5.3.0",
     "pg": "8.23.1"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "30.5.2"
+  }
 }

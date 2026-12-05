@@ -1,8 +1,8 @@
 {
-  "name": "startup-3h-web",
+  "name": "quick-capture-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Frontend del taller Startup en 3 horas (Estud-IA): sitio estático que se publica en Vercel",
+  "description": "Frontend de Quick Capture: sitio estático que se publica en Vercel",
   "scripts": {
     "build": "node build.js"
   },
