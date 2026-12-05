@@ -1,6 +1,7 @@
 // Quick Capture · frontend sin frameworks.
 // Dirección de la API: window.API_URL (config.js, generado por build.js desde la variable API_URL de Vercel)
 // o, si no existe, el mismo origen de la página.
+//
 const API_URL = (window.API_URL || window.location.origin).replace(/\/+$/, "");
 
 const $ = (id) => document.getElementById(id);
